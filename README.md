@@ -1,21 +1,21 @@
-# pidiff
+# agendiff
 
 Review it before it's a pull request. A local, GitHub-style diff viewer with pi in the loop: comment on your changes in bulk, send them to pi in one batch, and get reasoning plus a proposed fix back in the same UI. Nothing touches your working tree until you approve it.
 
-Internal tool. Not published to npm; the intended distribution is this git repo.
-
 ## How it works
+
+Currently only tested with the pi harness.
 
 1. `/pidiff` serves your working-tree diff (or `?diff=branch` / `?base=<ref>`) as a Files-changed-style view.
 2. Comment anywhere in the diff.
-3. **Send all comments to pi** — a headless pi session gets every comment plus the code quoted around it.
-4. Pi replies in each thread with reasoning and a proposed fix. Nothing is edited yet.
-5. **Approve** individually, then **Apply approved** — a second headless pi session applies the approved fixes to your working tree.
-6. **Reject & close** dismisses a proposal; **Reject & re-ask pi** sends just that thread back for an alternative.
+3. **Send all comments to your harness** — a headless session gets every comment plus the code quoted around it.
+4. Agent replies in each thread with reasoning and a proposed fix. Nothing is edited yet.
+5. **Approve** individually, then **Apply approved** — a second headless session applies the approved fixes to your working tree.
+6. **Reject & close** dismisses a proposal; **Reject & re-ask** sends just that thread back for an alternative.
 
-## Install (colleague)
+## Install (pi harness)
 
-Requires Node 22+ and pi, with a provider configured — pidiff uses your default model and settings.
+Requires Node 22+ and pi, with a provider configured — agendiff uses your default model and settings.
 
 ```sh
 pi install git:<repo-url>@<tag>     # e.g. git:github.com/your-org/pidiff@v0.1.0
