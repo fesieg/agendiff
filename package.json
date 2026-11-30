@@ -1,0 +1,47 @@
+{
+  "name": "pidiff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Review it before it's a pull request — a local, GitHub-style diff reviewer with pi in the loop",
+  "keywords": [
+    "pi-package"
+  ],
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "bin": {
+    "pidiff": "bin/pidiff.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "views",
+    "public",
+    "extensions"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/pidiff/index.ts"
+    ]
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/pidiff.js",
+    "dev": "node bin/pidiff.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^0.87.1",
+    "@primer/primitives": "^10.5.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "marked": "^12.0.2",
+    "open": "^10.1.0",
+    "sanitize-html": "^2.17.0",
+    "shiki": "^1.29.2"
+  },
+  "devDependencies": {
+    "jsdom": "^30.1.0"
+  }
+}
